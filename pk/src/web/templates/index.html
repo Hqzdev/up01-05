@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Заказ в производство · Пролёт</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <p>{{.Company}}</p>
+      <h1>Заказ в производство</h1>
+    </header>
+    <form method="post" autocomplete="off" oninput="this.querySelector('output').value = ''">
+      <div class="fields">
+        <div>
+          <label for="employee">Сотрудник</label>
+          <input id="employee" name="employee" value="{{.Employee}}">
+        </div>
+        <div>
+          <label for="grade">Марка</label>
+          <input id="grade" name="grade" list="grades" value="{{.Order.Grade}}">
+          <datalist id="grades"><option>С245</option><option>С345</option><option>Нержавеющая</option></datalist>
+        </div>
+        <div>
+          <label for="tons">Тонны</label>
+          <input id="tons" name="tons" inputmode="decimal" value="{{.Order.Tons}}">
+        </div>
+        <div>
+          <label for="cutting">Резка</label>
+          <input id="cutting" name="cutting" list="choices" value="{{.Order.Cutting}}">
+          <datalist id="choices"><option>да</option><option>нет</option></datalist>
+        </div>
+      </div>
+      <div class="actions">
+        <button type="submit">Рассчитать</button>
+        <button type="submit" name="action" value="clear">Очистить</button>
+      </div>
+      <output for="grade tons cutting" {{if .Rejected}}class="error"{{end}}>{{.Result}}</output>
+    </form>
+    <section>
+      <h2>История запросов</h2>
+      {{if .History}}
+        <ol>{{range .History}}<li>{{.}}</li>{{end}}</ol>
+        <details>
+          <summary>Последняя строка истории</summary>
+          <p><code>historyLine</code> = {{.LastLine}}</p>
+        </details>
+      {{else}}
+        <p>История пуста</p>
+      {{end}}
+    </section>
+  </main>
+</body>
+</html>
