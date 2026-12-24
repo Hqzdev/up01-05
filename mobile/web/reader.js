@@ -1,3 +1,22 @@
+export async function decodeSnapshot(raw){
+ try{
+  if(raw.length>2325)throw Error()
+  const bytes=Uint8Array.from(atob(raw.slice(5)),c=>c.charCodeAt(0))
+  const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate'))
+  const chunks=[]
+  let total=0
+  for await(const chunk of stream){
+   total+=chunk.length
+   if(total>1048576)throw Error()
+   chunks.push(chunk)
+  }
+  const {history,log}=JSON.parse(await new Blob(chunks).text())
+  const valid=rows=>Array.isArray(rows)&&rows.every(row=>typeof row==='string')
+  if(valid(history)&&valid(log))return {history,log}
+ }catch{}
+ return 'Не удалось прочитать данные. Повторите сканирование или выберите передачу по частям.'
+}
+
 export class Receiver {
  constructor(){
   this.parts=new Map()
@@ -43,7 +62,7 @@ export class Camera {
   this.video.hidden=false
   this.video.srcObject=stream
   await this.video.play()
-  const tick=()=>{
+  const tick=async()=>{
    if(this.reader!==reader)return
    if(this.video.readyState>=2){
     const scale=Math.min(1,960/Math.max(this.video.videoWidth,this.video.videoHeight))
@@ -52,8 +71,8 @@ export class Camera {
     this.ctx.drawImage(this.video,0,0,w,h)
     const code=jsQR(this.ctx.getImageData(0,0,w,h).data,w,h,{inversionAttempts:'dontInvert'})
     if(code){
-     const result=reader.accept(code.data)
-     if(result)onFrame(result)
+     const result=code.data.startsWith('P05Z|')?await decodeSnapshot(code.data):reader.accept(code.data)
+     if(result&&this.reader===reader)await onFrame(result)
     }
    }
    if(this.reader===reader)this.timer=setTimeout(tick,170)

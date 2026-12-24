@@ -47,7 +47,7 @@
           "$(inherited)",
           "@executable_path/../Frameworks",
         ],
-        "MARKETING_VERSION": "0.2.4",
+        "MARKETING_VERSION": "0.2.5",
         "PRODUCT_BUNDLE_IDENTIFIER": "yaroslavstrelkov.Practive",
         "PRODUCT_NAME": "Prolet",
         "EXECUTABLE_NAME": "Prolet",

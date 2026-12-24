@@ -48,7 +48,7 @@
         "INFOPLIST_KEY_NSHumanReadableCopyright": "",
         "INFOPLIST_KEY_NSViewGestureRecognizerIsExclusive": "NO",
 
-        "MARKETING_VERSION": "0.2.4",
+        "MARKETING_VERSION": "0.2.5",
         "PRODUCT_BUNDLE_IDENTIFIER": "yaroslavstrelkov.ProletPhone",
         "PRODUCT_NAME": "ProletPhone",
         "INFOPLIST_KEY_CFBundleDisplayName": "Пролёт",

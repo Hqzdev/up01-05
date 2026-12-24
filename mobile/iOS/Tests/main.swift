@@ -29,3 +29,9 @@ precondition(reader.accept("P05|broken") == nil)
 precondition(reader.accept(session + "2|" + frames[1])?.history == loaded.history)
 precondition(reader.status == "Приём закончен")
 print("Расчёт, отказ, пустое имя, файл, очистка, дубли и пропуск QR — успешно")
+
+let compact = "P05Z|eJyrVsrILC7JL6pUslKIVrqw0MjEVKFGwdDEwsDAQClWR0EpJz8dLBXt6efmH6uArqIWAIl6Ers="
+var scanner = Receiver()
+precondition(scanner.accept(String(compact.dropLast(4))) == nil)
+precondition(scanner.accept(compact) == Ledger(history: ["С245 | 148000"], log: ["[INFO] С245 | 148000"]))
+print("Один QR-код и обрыв данных — успешно")

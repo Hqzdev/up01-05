@@ -32,7 +32,7 @@ struct PhoneView: View {
                     Camera(onCode: model.accept, onError: model.stop)
                         .frame(height: 240).clipShape(RoundedRectangle(cornerRadius: 18))
                     #endif
-                    Text("Наведите камеру на QR-код на экране Mac. Дождитесь полного цикла.")
+                    Text("Поместите QR-код с экрана Mac целиком в кадр.")
                     Button("Остановить приём") { model.stop("Приём остановлен") }.buttonStyle(.bordered)
                 } else {
                     form.disabled(!model.ready)

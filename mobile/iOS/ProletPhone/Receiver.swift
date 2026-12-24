@@ -1,4 +1,19 @@
 import Foundation
+import zlib
+
+private enum SnapshotDecoder {
+    static func decode(_ payload: Substring) -> Ledger? {
+        guard payload.utf8.count <= 2320, let packed = Data(base64Encoded: String(payload)),
+              !packed.isEmpty else { return nil }
+        var bytes = [UInt8](repeating: 0, count: 1_048_576)
+        var size = uLong(bytes.count)
+        let result = packed.withUnsafeBytes { source in
+            uncompress(&bytes, &size, source.bindMemory(to: Bytef.self).baseAddress, uLong(packed.count))
+        }
+        guard result == Z_OK else { return nil }
+        return try? JSONDecoder().decode(Ledger.self, from: Data(bytes.prefix(Int(size))))
+    }
+}
 
 struct Receiver {
     private var id: UUID?
@@ -7,9 +22,14 @@ struct Receiver {
     private var next = 1
     private var parts: [Int:String] = [:]
     private var ended = false
-    private(set) var status = "Ждём начало"
+    private(set) var status = "Наведите камеру на QR-код"
 
     mutating func accept(_ raw: String) -> Ledger? {
+        if raw.hasPrefix("P05Z|") {
+            let ledger = SnapshotDecoder.decode(raw.dropFirst(5))
+            status = ledger == nil ? "Не удалось прочитать данные. Повторите сканирование." : "Приём закончен"
+            return ledger
+        }
         let f = raw.split(separator: "|", maxSplits: 5, omittingEmptySubsequences: false)
         guard f.count >= 5, f[0] == "P05", let key = UUID(uuidString: String(f[1])),
               let n = Int(f[2]), (0...999999).contains(n), let h = Int(f[3]), (0...n).contains(h),
