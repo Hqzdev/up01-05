@@ -56,3 +56,26 @@ async function start(){
  el('submitOrder').disabled=false
 }
 start().catch(e=>message('Ошибка запуска: '+e.message,true))
+
+import {Camera} from './reader.js'
+const camera=new Camera(el('preview'))
+function stop(){
+ camera.stop()
+ el('receive').textContent='Принять с компьютера'
+ el('submitOrder').disabled=el('clear').disabled=false
+}
+el('receive').onclick=async()=>{
+ if(camera.reader){stop();message('Приём остановлен');return}
+ if((state.history.length||state.log.length)&&!confirm('После полного приёма история и журнал телефона будут заменены копией с компьютера. Продолжить?'))return
+ el('submitOrder').disabled=el('clear').disabled=true
+ el('receive').textContent='Остановить приём'
+ message('Направьте камеру на код. Ждём начало')
+ try{
+  await camera.start(async result=>{
+   if(typeof result==='string'){message(result);return}
+   camera.stop()
+   try{await update(result);form.reset();message('Данные приняты')}finally{stop()}
+  })
+ }catch{stop();message('Откройте страницу по HTTPS и разрешите доступ к камере',true)}
+}
+window.addEventListener('pagehide',()=>{if(camera.reader)stop()})
