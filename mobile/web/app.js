@@ -74,8 +74,9 @@ el('receive').onclick=async()=>{
   await camera.start(async result=>{
    if(typeof result==='string'){message(result);return}
    camera.stop()
-   try{await update(result);form.reset();message('Данные приняты')}finally{stop()}
+   try{await update(result);form.reset();message('Приём закончен')}finally{stop()}
   })
  }catch{stop();message('Откройте страницу по HTTPS и разрешите доступ к камере',true)}
 }
 window.addEventListener('pagehide',()=>{if(camera.reader)stop()})
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js')

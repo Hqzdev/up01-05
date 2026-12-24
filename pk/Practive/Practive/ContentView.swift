@@ -13,11 +13,11 @@ struct ContentView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 20) {
             HStack(spacing: 14) {
-                Image(systemName: "building.2.crop.circle.fill")
-                    .font(.system(size: 44)).foregroundStyle(accent)
+                Image("Steel").resizable().frame(width: 64, height: 64)
                 VStack(alignment: .leading, spacing: 3) {
                     Text("Заказ в производство").font(.largeTitle.bold())
                     Text("Завод металлоконструкций «Пролёт»").foregroundStyle(.secondary)
+                    Text("Цеху металлоконструкций нужен заказ в производство: марка стали, тонны и нужна ли резка").font(.callout).fixedSize(horizontal: false, vertical: true)
                 }
                 Spacer()
                 Button { NSWorkspace.shared.open(records.directory) } label: {
