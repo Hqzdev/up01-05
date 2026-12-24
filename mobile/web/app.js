@@ -1,3 +1,5 @@
+import {OrderFile} from './store.js'
+const file=new OrderFile()
 const el = id => document.getElementById(id)
 const form = document.querySelector('form')
 let state = {history:[],log:[]}
@@ -11,6 +13,7 @@ function show(id,lines){
  }
 }
 function render(){
+ show('journal',state.log.length?state.log:['Журнал пуст'])
  show('rows',state.history.length?state.history:['История пуста'])
 }
 function message(text,error=false){
@@ -18,6 +21,7 @@ function message(text,error=false){
  el('answer').classList.toggle('error',error)
 }
 async function update(next){
+ try {await file.save(next)} catch(e){message('Ошибка записи файла',true);throw e}
  state=next
  render()
 }
@@ -46,6 +50,7 @@ async function start(){
  const go=new Go()
  const binary=await WebAssembly.instantiate(await (await fetch('order.wasm')).arrayBuffer(),go.importObject)
  go.run(binary.instance)
+ state=await file.open()
  render()
  message('')
  el('submitOrder').disabled=false
