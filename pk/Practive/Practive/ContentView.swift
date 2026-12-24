@@ -13,7 +13,10 @@ struct ContentView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 20) {
             HStack(spacing: 14) {
-                Image("Steel").resizable().frame(width: 64, height: 64)
+                if let url = Bundle.main.url(forResource: "Steel", withExtension: "png"),
+                   let icon = NSImage(contentsOf: url) {
+                    Image(nsImage: icon).resizable().frame(width: 64, height: 64)
+                }
                 VStack(alignment: .leading, spacing: 3) {
                     Text("Заказ в производство").font(.largeTitle.bold())
                     Text("Завод металлоконструкций «Пролёт»").foregroundStyle(.secondary)
