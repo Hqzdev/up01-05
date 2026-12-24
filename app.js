@@ -69,7 +69,7 @@ el('receive').onclick=async()=>{
  if((state.history.length||state.log.length)&&!confirm('После полного приёма история и журнал телефона будут заменены копией с компьютера. Продолжить?'))return
  el('submitOrder').disabled=el('clear').disabled=true
  el('receive').textContent='Остановить приём'
- message('Направьте камеру на код. Ждём начало')
+ message('Наведите камеру на QR-код с экрана Mac')
  try{
   await camera.start(async result=>{
    if(typeof result==='string'){message(result);return}
