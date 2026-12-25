@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Пролёт · Заказ в производство</title>
+<link rel="stylesheet" href="style.css">
+<main>
+<link rel="apple-touch-icon" href="icon.png"><header><img width="54" style="float:left;margin-right:7px" src="icon.png" alt=""><span id="version"></span><strong>Завод металлоконструкций «Пролёт»</strong><p>Цеху металлоконструкций нужен заказ в производство: марка стали, тонны и нужна ли резка</p></header>
+<h1>Заказ в производство</h1>
+<form autocomplete="off">
+<label>Сотрудник<input id="employee" maxlength="80" placeholder="Необязательно"></label>
+<label>Марка<input id="grade" maxlength="18" placeholder="С245" list="steel"><datalist id="steel"><option>С245</option><option>С345</option><option>Нержавеющая</option></datalist></label>
+<label>Тонны<input id="mass" maxlength="25" inputmode="decimal" placeholder="2"></label>
+<label>Резка<input id="cut" maxlength="12" placeholder="да / нет" list="options"><datalist id="options"><option>да</option><option>нет</option></datalist></label>
+<button disabled id="submitOrder">Рассчитать</button><button type="button" id="clear">Очистить</button>
+</form>
+<output id="answer" aria-live="polite">Загрузка…</output>
+<button id="receive" class="secondary">Принять с компьютера</button><video id="preview" hidden muted playsinline></video><section><h2>История запросов</h2><div id="rows"></div></section>
+<details><summary>Журнал</summary><div id="journal"></div></details></main><script src="jsQR.js"></script><script src="wasm_exec.js"></script><script type="module" src="app.js"></script></html>
